@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insurance-be
+  namespace: default
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: insurance-be
+  template:
+    metadata:
+      labels:
+        app: insurance-be
+    spec:
+      containers:
+        - name: springboot-container
+          image: fghania/insurance-be:REPLACE_ME_TAG
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DATABASE_URL_PROD
+              valueFrom:
+                configMapKeyRef:
+                  name: insurance-config
+                  key: DATABASE_URL_PROD
+            - name: DATABASE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: insurance-config
+                  key: DATABASE_USERNAME
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: insurance-secret
+                  key: DATABASE_PASSWORD
+            - name: CORS_ALLOWED_ORIGINS 
+              valueFrom:
+                secretKeyRef:
+                  name: insurance-secret
+                  key: CORS_ALLOWED_ORIGINS
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: insurance-secret
+                  key: JWT_SECRET_KEY
+            - name: BILL_SERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: insurance-secret
+                  key: BILL_SERVICE_API_KEY
+            - name: EXTERNAL_ACCOMMODATION_BE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: insurance-config
+                  key: EXTERNAL_ACCOMMODATION_BE_URL
+            - name: EXTERNAL_VEHICLE_BE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: insurance-config
+                  key: EXTERNAL_VEHICLE_BE_URL
+            - name: EXTERNAL_FLIGHT_BE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: insurance-config
+                  key: EXTERNAL_FLIGHT_BE_URL
+            - name: EXTERNAL_TOUR_PACKAGE_BE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: insurance-config
+                  key: EXTERNAL_TOUR_PACKAGE_BE_URL

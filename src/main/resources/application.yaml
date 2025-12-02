@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: insurance-be
+
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+
+  profiles:
+    active: 'dev'
+
+  datasource:
+    url: jdbc:postgresql://localhost:35003/insurance-dev
+    username: insurance-dev
+    password: CLI-825.2025X
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+insurance-be:
+  app:
+    jwtSecret: "${JWT_SECRET_KEY}"
+    jwtExpirationMs: 86400000
+    apiKey: "${BILL_SERVICE_API_KEY}"
+
+external:
+  vehicle-be-url: "http://localhost:8081"
+  accommodation-be-url: "http://localhost:8082"
+  flight-be-url: "http://localhost:8083"
+  tour-package-be-url: "http://localhost:8084"
+
+cors:
+  allowed:
+    origins: "http://localhost:5173, http://localhost:8081, http://localhost:8082, http://localhost:8083, http://localhost:8084"
